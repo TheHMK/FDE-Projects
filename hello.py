@@ -10,3 +10,8 @@ a = 0
 print(a)
 a = a + 4
 print("a " * a)
+
+squares = []
+for square in range(10):
+    squares.append({square: square ** 2})
+print(squares)

@@ -56,3 +56,26 @@ print(
     max(100, 51, 14, key=mod_5),
     sep='\n',
 )
+
+orders = [
+    {"id": 1, "status": "SUCCESS", "amount": 120},
+    {"id": 2, "status": "FAILED", "amount": 80},
+    {"id": 3, "status": "SUCCESS", "amount": 45},
+    {"id": 4, "status": "FAILED", "amount": 200},
+]
+#1 return only the failed orders;
+print([order for order in orders if order["status"] == "FAILED"])
+#2 return the number of successful orders;
+success = []
+n=0
+for order in orders:
+    if order["status"] == "SUCCESS":
+        success.append(order)
+print(len(success))
+#3 return a dictionary counting orders by status
+counts = {}
+for order in orders:
+    status = order["status"]
+    #print(status)
+    counts[status] = counts.get(status, 0) + 1
+print(counts)
