@@ -12,4 +12,4 @@ jobs:
           python-version: "3.x"
       - run: pip install -r requirements.txt
       - run: python hello.py
-      - run: python Day2.py
+      - run: python Day02.py
