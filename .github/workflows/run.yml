@@ -13,3 +13,4 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python hello.py
       - run: python Day02.py
+      - run: python Day03.py
