@@ -60,3 +60,37 @@ else:
 finally:
     # runs always, error or not (cleanup)
     print("Done")
+
+#Use "requests" library to make a GET request to the API and print the status code
+import requests
+response = requests.get("https://api.github.com")
+print(response.status_code)   # 200
+
+with open("order.json", mode="r", encoding="utf-8") as read_file:
+    load_orders = json.load(read_file)
+
+print(load_orders)
+#try:
+#    with open("bad.json", mode="r", encoding="utf-8") as read_file:
+#        load_orders = json.load(read_file)
+#except FileNotFoundError:
+#    raise FileNotFoundError("Orders file not found")
+#except json.JSONDecodeError as e:
+#    raise ValueError(f"Invalid JSON : {e}")
+#else:
+#    print("skipping...")
+#print(load_orders)
+
+valid, skipped = [], []
+for order in load_orders:
+    missing = [k for k in ("id", "status", "amount") if k not in order]
+    if missing:
+        skipped.append(order)
+    else:
+        valid.append(order)
+#printing the valid and skipped orders
+print("valid: ", valid)
+print("skipped: ", skipped)
+#counting the number of valid and skipped orders
+print("valid: ", len(valid))
+print("skipped: ", len(skipped))
