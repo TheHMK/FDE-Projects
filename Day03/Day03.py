@@ -21,7 +21,7 @@ dog_data = {
   ],
 }
 #Converting to file using "dump" method(Write)
-with open("hello_frieda.json", mode="w", encoding="utf-8") as write_file:
+with open("Day03/hello_frieda.json", mode="w", encoding="utf-8") as write_file:
     json.dump(dog_data, write_file, indent=4)
 
 #Converting to string using "dumps" method
