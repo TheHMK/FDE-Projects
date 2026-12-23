@@ -66,7 +66,7 @@ import requests
 response = requests.get("https://api.github.com")
 print(response.status_code)   # 200
 
-with open("order.json", mode="r", encoding="utf-8") as read_file:
+with open("Day03/order.json", mode="r", encoding="utf-8") as read_file:
     load_orders = json.load(read_file)
 
 print(load_orders)
