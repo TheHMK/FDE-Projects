@@ -36,7 +36,7 @@ print(dog_json, type(dog_json))
 dog_json_new = json.loads(dog_json)
 print(dog_json_new, type(dog_json_new))
 #Reading the external file using "load" method(Read)
-with open("hello_frieda.json", mode="r", encoding="utf-8") as read_file:
+with open("Day03/hello_frieda.json", mode="r", encoding="utf-8") as read_file:
     new_data = json.load(read_file)
     print(new_data["name"], type(new_data))
 
