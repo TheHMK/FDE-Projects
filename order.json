@@ -1,8 +1,0 @@
-[
-  {"id": 1, "status": "SUCCESS", "amount": 120},
-  {"id": 2, "status": "FAILED", "amount": 80},
-  {"id": 3, "status": "SUCCESS"},
-  {"id": 4, "status": "FAILED", "amount": 200},
-  {"id": 5, "amount": 45},
-  {"id": 6, "status": "SUCCESS", "amount": 310}
-]
