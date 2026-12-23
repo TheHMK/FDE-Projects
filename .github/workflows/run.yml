@@ -11,6 +11,6 @@ jobs:
         with:
           python-version: "3.x"
       - run: pip install -r requirements.txt
-      - run: python hello.py
-      - run: python Day02.py
-      - run: python Day03.py
+      - run: python Day01/hello.py
+      - run: python Day02/Day02.py
+      - run: python Day03/Day03.py
