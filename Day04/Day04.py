@@ -30,3 +30,51 @@ print(Aprajita.description())
 print(Aprajita.speak("Aram Karo."))
 print(Rahul.speak("Kaam Karo."))
 
+#Dataclasses
+from dataclasses import dataclass
+
+@dataclass
+class DataClassCard:
+    rank: str
+    suit: str
+
+
+from dataclasses import make_dataclass
+
+#MakeDataClassCard = make_dataclass("Orders", [("id", int), ("status", str = "PENDING"), ("amount", float)])
+
+#Default values
+@dataclass
+class Order:
+    id: int
+    amount: float
+    status: str = "PENDING"
+
+a = Order(1, 100.0)
+print(a)
+
+#field(default_factory=list)
+from dataclasses import dataclass, field
+
+@dataclass
+class OrderBatch:
+    orders: list = field(default_factory=list)
+
+b1 = OrderBatch()
+b1.orders.append(1)
+b1.orders.append("Rahul")
+print(b1.orders)
+
+#Frozen dataclass
+from dataclasses import FrozenInstanceError
+@dataclass(frozen=True)
+class Order:
+    id: int
+    status: str
+    amount: float
+
+o = Order(1, "SUCCESS", 120)
+try:
+    o.amount = 999   # FrozenInstanceError
+except FrozenInstanceError as e:
+    print(f"Error: {e}")
