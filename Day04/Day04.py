@@ -78,3 +78,77 @@ try:
     o.amount = 999   # FrozenInstanceError
 except FrozenInstanceError as e:
     print(f"Error: {e}")
+
+#Hints
+name: str = "Rahul"
+count: int = 3
+price: float = 99.5
+active: bool = True
+ids: list[int] = [1, 2, 3]
+tags: list[str] = ["a", "b"]
+counts: dict[str, int] = {"SUCCESS": 2, "FAILED": 2}
+point: tuple[float, float] = (19.5, 73.5)
+unique: set[int] = {1, 2, 3}
+
+print("Example of Hints in Python :")
+
+def add(a: int, b: int) -> int:
+    return a + b
+print("Addition :",add(8,15))
+
+
+#Exercise
+import json
+from dataclasses import dataclass, field
+@dataclass
+class Ord:
+    id: int
+    status: str
+    amount: float
+
+@dataclass
+class OrdBatch:
+    orders: list[Ord] = field(default_factory=list)
+
+    def failed(self) -> list[Ord]:
+        return [o for o in self.orders if o.status == "FAILED"]
+
+    def total_successful(self) -> float:
+        return sum(o.amount for o in self.orders if o.status == "SUCCESS")
+
+    def count_by_status(self) -> dict[str, int]:
+        counts: dict[str, int] = {}
+        for o in self.orders:
+            counts[o.status] = counts.get(o.status, 0) + 1
+        return counts
+
+def load_orders(path: str) -> tuple[list[Ord], list[tuple[int | None, str]]]:
+    try:
+        with open(path, mode="r", encoding="utf-8") as read_file:
+            data = json.load(read_file)
+    except FileNotFoundError:
+        raise FileNotFoundError(f"Orders file not found: {path}") from None
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Invalid JSON in {path}: {e}")
+
+    valid: list[Ord] = []
+    skipped: list[tuple[int | None, str]] = []
+    for order in data:
+        missing = [k for k in ("id", "status", "amount") if k not in order]
+        if missing:
+            skipped.append((order.get("id"), f"Missing keys: {', '.join(missing)}"))
+            continue
+        valid.append(Ord(order["id"], order["status"], order["amount"]))
+    
+    return valid, skipped
+
+
+valid, skipped = load_orders("order.json")
+batch = OrdBatch(valid)
+
+print(f"Loaded: {len(valid)}, Skipped: {len(skipped)}")
+for order_id, reason in skipped:
+    print(f"  id {order_id}: {reason}")
+print("Failed:", batch.failed())
+print("Total successful:", batch.total_successful())
+print("By status:", batch.count_by_status())
