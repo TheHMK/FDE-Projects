@@ -143,7 +143,10 @@ def load_orders(path: str) -> tuple[list[Ord], list[tuple[int | None, str]]]:
     return valid, skipped
 
 
-valid, skipped = load_orders("order.json")
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
+valid, skipped = load_orders(str(BASE_DIR / "order.json"))
 batch = OrdBatch(valid)
 
 print(f"Loaded: {len(valid)}, Skipped: {len(skipped)}")
